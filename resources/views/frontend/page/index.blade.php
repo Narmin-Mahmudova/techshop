@@ -2,7 +2,6 @@
 
 @section('content')
 
-{{-- Vizual premium effektlər üçün CSS animasiyaları --}}
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(15px); }
