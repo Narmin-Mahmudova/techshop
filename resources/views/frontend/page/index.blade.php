@@ -21,21 +21,18 @@
     }
 </style>
 
-{{-- YENİ ƏLAVƏ OLUNAN BANNER ŞƏKLİ --}}
 <div class="w-full mb-10 overflow-hidden rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-slate-100">
     <img src="{{ asset('storage/products/hero-banner.png') }}" alt="Yeni Nəsil Texnologiyalar" class="w-full h-auto object-cover max-h-[500px]">
 </div>
 
-{{-- HEADER + AXTARİŞ YAN-YANA --}}
 <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
     
-    {{-- Sol tərəf: Başlıq --}}
+   
     <header>
         <h1 class="text-4xl font-bold tracking-tight text-slate-900">Məhsul Kataloqu</h1>
         <p class="text-slate-500 mt-2 text-lg">Yeni gələn ən son texnoloji məhsullar.</p>
     </header>
     
-    {{-- Sağ tərəf: Axtarış forması --}}
     <div class="w-full lg:w-auto lg:min-w-[420px]">
         <form action="{{ route('shop.index') }}" method="GET" class="flex gap-2">
             <div class="relative flex-1">
@@ -59,7 +56,6 @@
     </div>
 </div>
 
-{{-- Kodun qalan hissəsi (Məhsul şəbəkəsi və Modal) olduğu kimi davam edir... --}}
 
 {{-- Məhsul şəbəkəsi --}}
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -70,7 +66,6 @@
              onclick="openQuickView(event, '{{ $product->name }}', '{{ asset('storage/products/' . $product->image) }}', '{{ $product->description }}', '{{ number_format($product->price, 2) }}', '{{ route('cart.add', $product->id) }}')">
             
             <div>
-                {{-- FAVORİT DÜYMƏSİ (stopPropagation ilə üst-üstə düşmənin qarşısı alınır) --}}
                 @auth
                     <form action="{{ route('favorites.toggle', $product->id) }}" method="POST" class="absolute top-5 right-5 z-10" onclick="event.stopPropagation();">
                         @csrf
@@ -205,27 +200,22 @@
 </div>
 
 
-{{-- ========================================================================= --}}
-{{-- PREMIUM TEZ BAXIŞ MODALI (QUICK VIEW MODAL) --}}
-{{-- ========================================================================= --}}
+
 <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-all duration-300" onclick="closeQuickViewModal()">
     
     {{-- Modal Kartı --}}
     <div class="bg-white rounded-[32px] max-w-3xl w-full p-6 md:p-8 shadow-2xl border border-slate-100 flex flex-col md:flex-row gap-8 relative animate-modal-pop max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
         
-        {{-- BAĞLAMA "X" DÜYMƏSİ --}}
         <button onclick="closeQuickViewModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-50 text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-all duration-200 z-30">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
         </button>
 
-        {{-- Sol blok: Böyük Şəkil Teatri --}}
         <div class="w-full md:w-1/2 aspect-square bg-slate-50 border border-slate-100/70 rounded-2xl p-6 flex items-center justify-center flex-shrink-0">
             <img id="modalProductImage" src="" class="w-full h-full object-contain" alt="">
         </div>
 
-        {{-- Sağ blok: Detallar --}}
         <div class="w-full md:w-1/2 flex flex-col justify-between pt-2">
             <div>
                 <span class="text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-50/70 px-3 py-1 rounded-full">Məhsul Haqqında</span>
