@@ -2,7 +2,6 @@
 
 @section('content')
 
-{{-- Səbət elementləri üçün axıcı dumanlı animasiya --}}
 <style>
     @keyframes fadeInRight {
         from {
@@ -23,7 +22,6 @@
 <div class="max-w-7xl mx-auto px-4 py-8">
     <h1 class="text-4xl font-bold tracking-tight text-slate-900 mb-8">Səbətiniz</h1>
 
-    {{-- AJAX Bildirişləri --}}
     <div id="ajax-alert" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 px-6 py-4 rounded-2xl mb-6 flex items-center shadow-sm">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -82,7 +80,6 @@
                             </div>
                         </div>
                         
-                        {{-- DİNAMİK MIQDAR SEÇİCİ (+ / -) VƏ QİYMƏT --}}
                         <div class="flex items-center justify-between sm:justify-end gap-8 w-full sm:w-auto border-t sm:border-t-0 pt-4 sm:pt-0 border-slate-100/70">
                             <div class="text-sm text-slate-400 flex items-center gap-2">
                                 <span>Miqdar:</span>
@@ -101,7 +98,6 @@
                 @endforeach
             </div>
 
-            {{-- SAĞ TƏRƏF: SİFARİŞ ÖZƏTİ VƏ KUPON BÖLMƏSİ --}}
             <div class="flex flex-col gap-6 sticky top-8">
                 
                 {{-- Kupon Bloku --}}
@@ -173,13 +169,12 @@
                 </svg>
             </div>
             <h2 class="text-2xl font-bold text-slate-900 mb-2">Səbətiniz boşdur</h2>
-            <p class="text-slate-400 mb-8 text-sm">Görünür hələ seçim etməmisiniz. Kataloqumuza baxmağa nə dərsiniz?</p>
+            <p class="text-slate-400 mb-8 text-sm">Görünür hələ seçim etməmisiniz. Kataloqumuza baxmağa nə deyərsiniz?</p>
             <a href="{{ route('shop.index') }}" class="inline-block bg-blue-600 text-white px-10 py-4 rounded-2xl font-bold hover:bg-blue-700 active:scale-95 shadow-lg shadow-blue-600/10 transition-all">Alış-verişə başla</a>
         </div>
     @endif
 </div>
 
-{{-- AJAX JAVASCRIPT KODLARI (Tamamilə toxunulmaz qaldı) --}}
 <script>
 function changeQuantity(id, amount) {
     const qtyElement = document.getElementById(`qty-${id}`);
